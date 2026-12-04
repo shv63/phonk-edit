@@ -1,0 +1,39 @@
+{
+  "_comment": "Plan used for output/unstable_smp_elevenlabs_edit.mp4 (22.2s). Times in narration.phrases are seconds INTO narrator.mp3 (ElevenLabs word 'start' values); 'offset' shifts the whole VO on the timeline.",
+  "song": "TWXNY_ Sxilwix_ INNXCENCE - HEAVENLY JUMPSTYLE.m4a",
+  "song_start": 0.0,
+  "beats_json": "work/v2/beats.json",
+  "clips_dir": "work/clips",
+  "work_dir": "work/v3",
+  "output": "output/unstable_smp_elevenlabs_edit.mp4",
+  "fps": 60,
+  "size": [1080, 1920],
+
+  "drop_beat": 23,
+  "intro_cuts": [4, 8, 12, 16, 20],
+  "drop_steps": [1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2],
+
+  "intro_shots": ["2WusTNLmBpE_2:5", "2WusTNLmBpE_1:8", "NT2Is90lFoI_1:4", "f_aRA-KcTQs_3:7", "NT2Is90lFoI_0:7.3", "bHxLy6Qza3M_0:12"],
+  "drop_shots": ["bHxLy6Qza3M_1:0.1", "2WusTNLmBpE_3:0.5", "f_aRA-KcTQs_0:1.2", "5hG_nAYEC2g_3:6", "Ytm8WiQLNZA_1:4.8",
+                 "NT2Is90lFoI_1:6.3", "bHxLy6Qza3M_1:5.6", "5hG_nAYEC2g_1:1.4", "NT2Is90lFoI_2:7.4", "2WusTNLmBpE_3:11.3",
+                 "bHxLy6Qza3M_0:0.2", "f_aRA-KcTQs_0:5", "Ytm8WiQLNZA_3:3", "bHxLy6Qza3M_1:8", "Ytm8WiQLNZA_1:2.8",
+                 "5hG_nAYEC2g_0:6", "bHxLy6Qza3M_1:12"],
+
+  "grade": {"contrast": 1.28, "saturation": 1.4, "brightness": -0.04},
+  "duck_db": -18,
+  "sfx_db": -12,
+  "font": "C:/Windows/Fonts/impact.ttf",
+  "fontsize": 112,
+
+  "narration": {
+    "file": "audio/narrator.mp3",
+    "offset": 0.9,
+    "gain": 2.4,
+    "phrases": [
+      {"lines": [["THE SERVER", 0.16], ["WAS AT PEACE.", 0.88]]},
+      {"lines": [["THEN THE", 2.96], ["ALLIANCES BROKE.", 3.44]]},
+      {"lines": [["NO ARMOR.", 5.60], ["NO ALLIES.", 6.88]]},
+      {"lines": [["ONE CHANCE", 8.72], ["TO SURVIVE.", 9.52]]}
+    ]
+  }
+}
