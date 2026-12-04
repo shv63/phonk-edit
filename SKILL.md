@@ -6,7 +6,7 @@ compatibility: Requires ffmpeg/ffprobe (gpl build with libx264 + drawtext), Pyth
 
 # Gaming phonk edit
 
-The pipeline that produced `output/unstable_smp_elevenlabs_edit.mp4` and `output/wemmbu_edit.mp4` is in
+The full rendering pipeline is in
 `scripts/`. Reuse it rather than rebuilding effects from scratch: the effect maths is already tuned. Your
 work is the plan (which beats, which clips, what text), the narration, and checking the result.
 
@@ -42,10 +42,10 @@ Installing software changes the user's machine, so tell the user what you're abo
 OK before you run it, rather than installing silently. Details and other platforms: `references/setup.md`.
 
 ## 1. Find the inputs (they are often not where the prompt says)
-Prompts name `clips/` and `audio/phonk.mp3`, but in this project the material has lived elsewhere:
-- clips: `work/clips/<youtubeId>_<n>.mp4` (~14 s highlight cuts), `resolve_media/shot*.mp4`,
-  and raw recordings in `~/Videos/Medal/Clips/<Game>/`
-- music: the `.m4a` in the project root, `work/v2/song.wav`, with beats already in `work/v2/beats.json`
+Prompts name `clips/` and `audio/phonk.mp3`, but the material is often somewhere else. Look in:
+- clips: `work/clips/<youtubeId>_<n>.mp4` (~14 s highlight cuts from fetch_highlights.py), any other
+  folder of `.mp4`s in the project, and raw recordings in `~/Videos/Medal/Clips/<Game>/`
+- music: audio files in the project root or `audio/`, plus any `song.wav` / `beats.json` already in `work/`
 
 No usable footage for the request (e.g. a creator with no clips yet)? Fetch it with
 `scripts/fetch_highlights.py`; see `references/sourcing-clips.md`.

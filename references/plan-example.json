@@ -1,11 +1,11 @@
 {
-  "_comment": "Plan used for output/unstable_smp_elevenlabs_edit.mp4 (22.2s). Times in narration.phrases are seconds INTO narrator.mp3 (ElevenLabs word 'start' values); 'offset' shifts the whole VO on the timeline.",
-  "song": "TWXNY_ Sxilwix_ INNXCENCE - HEAVENLY JUMPSTYLE.m4a",
+  "_comment": "Example plan for a 22.2s edit with narration. Times in narration.phrases are seconds INTO narrator.mp3 (ElevenLabs word 'start' values); 'offset' shifts the whole VO on the timeline.",
+  "song": "song.m4a",
   "song_start": 0.0,
-  "beats_json": "work/v2/beats.json",
+  "beats_json": "work/beats.json",
   "clips_dir": "work/clips",
-  "work_dir": "work/v3",
-  "output": "output/unstable_smp_elevenlabs_edit.mp4",
+  "work_dir": "work/edit",
+  "output": "output/phonk_edit.mp4",
   "fps": 60,
   "size": [1080, 1920],
 
