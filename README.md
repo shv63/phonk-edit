@@ -82,11 +82,21 @@ The skill expects a folder roughly like this (Claude finds the closest match if 
 ```
 your-edits-project/
 ├── .claude/skills/phonk-edit/   ← this repo
-├── song.m4a                     ← your phonk track (any audio format)
+├── audio/music/                 ← your songs (any format) + library.json from song_library.py
 ├── work/clips/                  ← gameplay clips (.mp4)
 ├── audio/                       ← generated narration
 └── output/                      ← finished edits
 ```
+
+## Song library
+
+No music is included; the songs are copyrighted. Put the tracks you own in `audio/music/` and analyse them once:
+
+```bash
+python .claude/skills/phonk-edit/scripts/song_library.py audio/music
+```
+
+This prints each song's length, BPM and best drop beats, and saves a ready-to-use beats file per song, so Claude can pick and sync a song without re-analysing it. Add songs any time; re-runs only analyse new files. `references/songs.md` lists well-known phonk tracks by mood (aggressive, drift/cowbell, Brazilian funk, melodic) and what each style suits.
 
 ## Usage
 
@@ -122,7 +132,8 @@ python .claude/skills/phonk-edit/scripts/fetch_highlights.py work/clips <video_i
 |---|---|
 | `SKILL.md` | instructions Claude follows |
 | `scripts/render.py` | the renderer (plan JSON → finished mp4) |
-| `scripts/detect_beats.py` | BPM, beats and drop candidates |
+| `scripts/detect_beats.py` | BPM, beats and drop candidates for one song |
+| `scripts/song_library.py` | analyse a whole music folder once (BPM, beats files, drop beats) |
 | `scripts/check.py` | specs, loudness and contact sheet |
 | `scripts/fetch_highlights.py` | YouTube most-replayed clip downloader |
 | `scripts/cutout.py`, `scripts/clone_fx.py` | cutout clone-spin transition |

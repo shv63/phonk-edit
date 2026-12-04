@@ -31,5 +31,6 @@ Edits made from other creators' videos are fan edits. Credit the creator when po
 what the user is entitled to use.
 
 ## Music
-Any audio file works (`song` in the plan). Run `scripts/detect_beats.py` on it and save the JSON. If the
+Any audio file works (`song` in the plan). Keep songs in one folder and run `scripts/song_library.py`
+on it; see `references/songs.md` for picking a track. If the
 user names a track but you don't have it, ask for the file rather than guessing.

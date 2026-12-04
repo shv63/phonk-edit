@@ -14,6 +14,8 @@ Files in this skill:
 - `scripts/setup_check.py`: checks every required tool and prints the install command for anything missing.
 - `scripts/fetch_highlights.py <out_dir> <ids...>`: downloads the most-replayed moments of YouTube videos as clips.
 - `scripts/detect_beats.py <audio>`: prints `{bpm, beats[], drops[]}` (librosa). Save it to a json.
+- `scripts/song_library.py <music_dir>`: analyses every song in a folder once: BPM (half-time aware),
+  a ready beats json per song, and ranked drop candidates as beat indices. Writes `library.json`.
 - `scripts/render.py plan.json [--mux-only]`: renders the edit from a plan.
 - `scripts/check.py <video> <drop_s> <sheet.jpg>`: specs, loudness per section, contact sheet.
 - `scripts/cutout.py <video> <t> <out_dir> --box ...`: cuts a character out of one frame (rembg + GrabCut).
@@ -23,6 +25,7 @@ Files in this skill:
   it before you change effect parameters, and summarise it when a user asks for "research first".
 - `references/elevenlabs-voiceover.md`: voice choice, prompt, credits, word timestamps.
 - `references/setup.md`: what to install on Windows/macOS/Linux, tested versions, version gotchas.
+- `references/songs.md`: picking a track by style, well-known phonk tracks by mood, posting/copyright.
 - `references/sourcing-clips.md`: yt-dlp recipes (creator's video list, channel lookup, section downloads), Medal clips.
 
 ## 0. Setup (first use on a machine, or when a command is "not found")
@@ -45,7 +48,9 @@ OK before you run it, rather than installing silently. Details and other platfor
 Prompts name `clips/` and `audio/phonk.mp3`, but the material is often somewhere else. Look in:
 - clips: `work/clips/<youtubeId>_<n>.mp4` (~14 s highlight cuts from fetch_highlights.py), any other
   folder of `.mp4`s in the project, and raw recordings in `~/Videos/Medal/Clips/<Game>/`
-- music: audio files in the project root or `audio/`, plus any `song.wav` / `beats.json` already in `work/`
+- music: audio files in the project root, `audio/` or `audio/music/` (with a `library.json` if
+  song_library.py has run), plus any `song.wav` / `beats.json` already in `work/`
+- no song given: suggest one from `library.json` that fits the mood (styles in `references/songs.md`)
 
 No usable footage for the request (e.g. a creator with no clips yet)? Fetch it with
 `scripts/fetch_highlights.py`; see `references/sourcing-clips.md`.
@@ -69,7 +74,9 @@ creator (or a cutout), look for another player's POV of the same event ("<event>
 player> POV").
 
 ## 2. Beats and the drop
-Run `detect_beats.py`, or reuse an existing beats json for the same song. The `drops` list is noisy;
+If the song's folder has a `library.json` (from `song_library.py`), use its `beats_json` and drop
+candidates; otherwise run `song_library.py` on the folder (it saves the work for next time) or
+`detect_beats.py` on the one file. Detected drops are candidates;
 choose the drop by ear and by beat index. A big energy change on a bar line (every 4 beats from the first
 downbeat) is usually it. In the example, the drop is beat 23 (11.98 s) and beat 45 (22.20 s) ends a 22 s
 edit. Edit length = `beats[last] − song_start`, so pick the end beat to hit the requested duration
