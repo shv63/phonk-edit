@@ -1,7 +1,7 @@
 ---
 name: phonk-edit
-description: Make beat-synced 9:16 (1080x1920, 60fps) gaming phonk edits from gameplay clips and a music track. Includes an optional deep ElevenLabs narrator buildup with word-synced captions, then a hard bass drop into fast combat cuts with flash, shake, zoom punch, velocity ramps and a punchy grade. Use this whenever the user wants a phonk edit, Minecraft / SMP / PvP / Fortnite montage, a creator edit ("wemmbu edit", "parrot edit"), TikTok/Shorts/Reels gaming edit, "edit to the beat", narrator or voiceover intro before a drop, cutting a player out of the frame with spinning clones as a transition, or types /phonk-edit, even if they only describe the vibe ("make a hype edit of these clips").
-compatibility: Requires ffmpeg/ffprobe (gpl build with libx264 + drawtext), Python 3.10+ with numpy, opencv-python, librosa, soundfile, and a bold font (Impact). Optional - yt-dlp + deno for downloading YouTube footage, ElevenLabs (MCP connector or ELEVENLABS_API_KEY) for narration, rembg + onnxruntime for the cutout clone transition. Run scripts/setup_check.py to verify.
+description: Make beat-synced 9:16 (1080x1920, 60fps) gaming phonk edits from gameplay clips and a music track. Includes an optional deep ElevenLabs narrator buildup with word-synced captions, then a hard bass drop into fast combat cuts with flash, shake, zoom punch, velocity ramps and a punchy grade. Also makes other genres on request (cinematic letterbox travel/car/product films, kinetic typography, sports tributes, CMV/AMV glitch edits) and analyses reference edits. Also makes the square "story" style seen in creator Shorts (white title strip like "IT TOOK", one coloured caption per shot, manga quote cards). Use this whenever the user wants a phonk edit, Minecraft / SMP / PvP / Fortnite montage, a creator edit ("wemmbu edit", "parrot edit"), TikTok/Shorts/Reels gaming edit, "edit to the beat", narrator or voiceover intro before a drop, cutting a player out of the frame with spinning clones as a transition, or types /phonk-edit, even if they only describe the vibe ("make a hype edit of these clips").
+compatibility: Requires ffmpeg/ffprobe (gpl build with libx264 + drawtext), Python 3.10+ with numpy, opencv-python, librosa, soundfile, pillow, and a bold font (Impact). Optional - yt-dlp + deno for downloading YouTube footage, ElevenLabs (MCP connector or ELEVENLABS_API_KEY) for narration, rembg + onnxruntime for the cutout clone transition. Run scripts/setup_check.py to verify.
 ---
 
 # Gaming phonk edit
@@ -20,6 +20,10 @@ Files in this skill:
 - `scripts/check.py <video> <drop_s> <sheet.jpg>`: specs, loudness per section, contact sheet.
 - `scripts/cutout.py <video> <t> <out_dir> --box ...`: cuts a character out of one frame (rembg + GrabCut).
 - `scripts/clone_fx.py <plan> <shot> <frame.png> <mask.png>`: the cutout clone-spin transition (section 5b).
+- `scripts/story_edit.py plan.json`: the square "IT TOOK …" story-edit renderer (section 5c).
+- `references/story-edit-style.md` + `references/story-plan-example.json`: analysis of 8 creator Shorts and a working plan.
+- `scripts/analyze_edit.py <url|file>`: measure any reference edit (cuts/s, shot length, BPM, loudness, bars, grade, bass jumps, contact sheet).
+- `references/edit-genres.md`: 19 edits across 14 genres (car, anime, travel, product, nature, sports, typography, GTA/CS/valorant) with measured stats and recipes; plans `story-plan-cinematic.json`, `story-plan-typography.json`.
 - `references/plan-example.json`: a complete, known-good plan (with narration). Copy it and edit.
 - `references/editing-patterns.md`: why the cuts, ramps, grade and text look the way they do. Read
   it before you change effect parameters, and summarise it when a user asks for "research first".
@@ -32,7 +36,7 @@ Files in this skill:
 Run `python .claude/skills/phonk-edit/scripts/setup_check.py`. It ends in READY or NOT READY, with the
 install command for each missing piece. Required:
 - ffmpeg/ffprobe: `winget install yt-dlp.FFmpeg`, `brew install ffmpeg` or `apt install ffmpeg`
-- Python packages: `python -m pip install numpy opencv-python librosa soundfile`
+- Python packages: `python -m pip install numpy opencv-python librosa soundfile pillow`
 - the Impact font (built into Windows and macOS)
 
 Optional:
@@ -154,6 +158,34 @@ next shot. Tricks and why: `references/editing-patterns.md`.
    character, not hidden behind it, and no source subtitles readable. `--restore` undoes the effect.
 It works on the frames only; captions and audio are untouched. Re-running a full render drops the effect,
 so run clone_fx again afterwards (it notices the new render and takes it as the new base).
+
+## 5c. Story edit (only when asked: "IT TOOK ...", "<name> the greatest ...", "like these shorts", a square/1:1 creator edit)
+A different format from the drop edit: square 1080x1080, a white title strip on top for the whole video, one
+glowing coloured caption per shot that together build a sentence, beat-locked cuts, per-shot colour tint,
+optional quote-card cutaways. Learned from 8 Unstable SMP Shorts; read `references/story-edit-style.md`
+first (what each reference does, measured cut rates, BPM, loudness, known gaps).
+1. Write the premise and 6-10 captions that read as one sentence; the last is the payoff.
+2. Pick one close-up shot per caption (names/people it mentions). Use half-time beats so cuts are >= 0.45 s.
+3. Copy `references/story-plan-example.json`, fill `shots` (`clip`, `beats`, `text`, `color`, `tint`,
+   optional `card`, `fx: calm`), `title` (string, or `[[shot_index, "TEXT"], ...]`), `watermark`.
+4. `python .claude/skills/phonk-edit/scripts/story_edit.py plan.json` (about 1 min per 10 s). `--mux-only` re-does audio.
+5. Check with a contact sheet (`ffmpeg ... tile=6x4`): strip present on every frame, captions readable and
+   inside the frame, no text over the card text, tint not crushing the footage.
+There is no narration, no drop and no clip audio in this mode: the music plays flat from `song_start_beat`.
+Quote cards are procedural (paper, serif quote, pixel head); do not reuse the creators' manga art.
+
+## 5d. Other genres and learning a new one ("make a car edit", "travel film", "typography video", "like this video")
+`story_edit.py` is the general renderer for everything that is not the drop-style phonk edit. Pick the
+genre recipe in `references/edit-genres.md` (canvas, fps, cut rate, grade, text style), then:
+1. New or unknown style? Run `python .claude/skills/phonk-edit/scripts/analyze_edit.py <url> --out work/ref`
+   on 2-3 examples, read the printed numbers and `sheet.jpg`, and write the findings into edit-genres.md.
+2. Plan fields beyond section 5c: `letterbox` (2.39 = cinematic bars), `size` [1920,1080] for 16:9, `fps` (24 cinematic,
+   60 gaming), `grade.preset` (`teal_orange`, `red_noir`, `warm_film`, `cold`, `neon`, `bw`) + `grain`, per shot
+   `fx` (`hit`, `glitch`, `flash`, `calm`/`none`), `ramp` (`fast_slow_fast`, `slow_fast`, `fast_slow` or a list of
+   speeds), `push` (slow zoom amount), caption `style` (`glow`, `big`, `poetry`, `lower_third`), and shots
+   without `clip` but with `bg` + `text` for typography cards.
+3. Render, then check a contact sheet; text inside the bars/frames, grade not crushing, cuts on beats.
+Recorded limits (3D text, particle overlays, match-cut pairing) are listed in edit-genres.md.
 
 ## 6. Check before saying it's done
 Run `check.py`, then Read the contact sheet image. Confirm:

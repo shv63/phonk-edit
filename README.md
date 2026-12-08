@@ -7,6 +7,8 @@ What it does:
 - builds a slow, cold intro, then hard-cuts into fast combat shots on the drop (white flash, shake, zoom punch, RGB split, velocity ramps, punchy grade)
 - optional **deep narrator voiceover** (ElevenLabs) with word-synced Impact captions before the drop
 - optional **cutout clone-spin transition**: lifts a player out of the frame, with tinted clones orbiting and spinning around them
+- optional **other formats**: square "story" edits with a title strip, cinematic letterbox films, kinetic typography, glitch/AMV-style cuts
+- **reference analysis**: measures any edit you like (cut rate, BPM, loudness, grade) so it can be copied in structure
 - optional clip sourcing: downloads the "most replayed" moments of YouTube videos
 
 Ask Claude for things like *"make a phonk edit of these clips"*, *"wemmbu edit with a narrator intro"*, or type `/phonk-edit`.
@@ -39,7 +41,7 @@ Restart Claude Code (or start a new session). `phonk-edit` should then appear in
 |---|---|---|---|---|
 | **ffmpeg + ffprobe** (full build with `libx264` and `drawtext`, version 7.1 or newer) | decoding, encoding, captions, audio mix | `winget install yt-dlp.FFmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg` |
 | **Python 3.10+** | all scripts | `winget install Python.Python.3.14` | `brew install python` | `sudo apt install python3 python3-pip` |
-| **Python packages** | rendering, beat detection | `python -m pip install numpy opencv-python librosa soundfile` | same | same |
+| **Python packages** | rendering, beat detection | `python -m pip install numpy opencv-python librosa soundfile pillow` | same | same |
 | **Impact font** | captions | built in | built in | `sudo apt install ttf-mscorefonts-installer` (or set `"font"` in the plan to any bold `.ttf`) |
 
 Optional:
@@ -134,11 +136,15 @@ python .claude/skills/phonk-edit/scripts/fetch_highlights.py work/clips <video_i
 | `scripts/render.py` | the renderer (plan JSON → finished mp4) |
 | `scripts/detect_beats.py` | BPM, beats and drop candidates for one song |
 | `scripts/song_library.py` | analyse a whole music folder once (BPM, beats files, drop beats) |
+| `scripts/story_edit.py` | story / cinematic / typography renderer (square, 16:9 or 9:16) |
+| `scripts/analyze_edit.py` | measure a reference edit and make a contact sheet |
 | `scripts/check.py` | specs, loudness and contact sheet |
 | `scripts/fetch_highlights.py` | YouTube most-replayed clip downloader |
 | `scripts/cutout.py`, `scripts/clone_fx.py` | cutout clone-spin transition |
 | `scripts/setup_check.py` | dependency checker |
-| `references/` | example plan, editing notes, ElevenLabs guide, setup details, clip sourcing |
+| `references/` | example plans, genre recipes, editing notes, ElevenLabs guide, setup details, clip sourcing |
+
+`story_edit.py` looks for its fonts in `C:/Windows/Fonts`, so it has only been tested on Windows.
 
 ## Troubleshooting
 

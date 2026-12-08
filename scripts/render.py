@@ -154,6 +154,15 @@ if CAP:
             dt.append(f"drawtext=fontfile='{font}':text='{text}':fontsize={fs}:fontcolor=white:borderw=9:bordercolor=black:"
                       f"shadowcolor=black@0.75:shadowx=7:shadowy=10:x=(w-text_w)/2:y={y}:"
                       f"alpha='min(1,(t-{a:.3f})/0.10)':enable='between(t,{a:.3f},{hide:.3f})'")
+# optional free text anywhere on the timeline (e.g. drop labels, brand end card):
+# "overlays": [{"text": "MY BRAND", "t0": 19.95, "t1": 22.0, "y": 0.40, "fontsize": 150}, ...]
+for o in plan.get("overlays", []):
+    text = o["text"].upper().replace("'", "’").replace(":", "\\:").replace("%", "\\%")
+    ofs = o.get("fontsize", fs); a = o["t0"]; z = o.get("t1", 1e9)
+    dt.append(f"drawtext=fontfile='{font}':text='{text}':fontsize={ofs}:fontcolor={o.get('color', 'white')}:"
+              f"borderw={max(4, ofs // 12)}:bordercolor=black:shadowcolor=black@0.75:shadowx=7:shadowy=10:"
+              f"x=(w-text_w)/2:y=h*{o.get('y', 0.40)}-text_h/2:"
+              f"alpha='min(1,(t-{a:.3f})/0.08)':enable='between(t,{a:.3f},{z:.3f})'")
 if NAR:
     inputs += ["-i", NAR["file"]]
 # -18 dB under narration; without narration only a light dip so the intro isn't silent

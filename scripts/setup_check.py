@@ -48,7 +48,7 @@ tool("deno", False, install("winget install DenoLand.Deno", "brew install deno",
 
 print("== python packages ==")
 print(f"[ok]      python     {sys.version.split()[0]}" if sys.version_info >= (3, 10) else "[MISSING] python >= 3.10")
-for mod, pkg, req in (("numpy", "numpy", True), ("cv2", "opencv-python", True), ("librosa", "librosa", True), ("soundfile", "soundfile", True)):
+for mod, pkg, req in (("numpy", "numpy", True), ("cv2", "opencv-python", True), ("librosa", "librosa", True), ("soundfile", "soundfile", True), ("PIL", "pillow", True)):
     try:
         m = importlib.import_module(mod); print(f"[ok]      {pkg:14s} {getattr(m, '__version__', '?')}")
     except Exception:

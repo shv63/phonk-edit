@@ -1,0 +1,76 @@
+{
+  "_comment": "Cinematic travel/product style: letterbox 2.39, grade + grain, ramps, poetry captions. Replace the clip names with your own.",
+  "song": "song.wav",
+  "beats_json": "work/beats.json",
+  "song_start_beat": 10,
+  "clips_dir": "work/clips",
+  "work_dir": "work/story-plan-cinematic",
+  "output": "output/story-plan-cinematic.mp4",
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "letterbox": 2.39,
+  "grade": {
+    "preset": "teal_orange",
+    "grain": 0.03
+  },
+  "shots": [
+    {
+      "clip": "clip1:2",
+      "beats": 3,
+      "fx": "none",
+      "text": "The city.",
+      "color": "#f3e3b5",
+      "style": "poetry",
+      "push": 0.18
+    },
+    {
+      "clip": "clip2:1",
+      "beats": 2,
+      "fx": "none",
+      "ramp": "slow_fast",
+      "push": 0.12
+    },
+    {
+      "clip": "clip3:3",
+      "beats": 3,
+      "fx": "none",
+      "text": "A place of water,",
+      "color": "#f3e3b5",
+      "style": "poetry",
+      "push": 0.15
+    },
+    {
+      "clip": "clip4:4",
+      "beats": 2,
+      "fx": "flash",
+      "ramp": "fast_slow_fast"
+    },
+    {
+      "clip": "clip5:3",
+      "beats": 3,
+      "fx": "none",
+      "text": "of light",
+      "color": "#f3e3b5",
+      "style": "poetry",
+      "push": 0.15
+    },
+    {
+      "clip": "clip6:4",
+      "beats": 2,
+      "fx": "flash",
+      "ramp": "slow_fast"
+    },
+    {
+      "clip": "clip7:5",
+      "beats": 3,
+      "fx": "none",
+      "text": "and old stories.",
+      "color": "#f3e3b5",
+      "style": "poetry",
+      "zoom": "out"
+    }
+  ]
+}

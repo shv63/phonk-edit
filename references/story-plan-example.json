@@ -1,0 +1,101 @@
+{
+  "_comment": "Story / 'IT TOOK ...' edit (square). Run: python .claude/skills/phonk-edit/scripts/story_edit.py <this file>. Paths are relative to the project root.",
+  "song": "song.wav",
+  "beats_json": "work/beats.json",
+  "beats_step": 1,
+  "song_start_beat": 8,
+  "clips_dir": "work/clips",
+  "work_dir": "work/story-plan-example",
+  "output": "output/story-plan-example.mp4",
+  "fps": 60,
+  "size": [
+    1080,
+    1080
+  ],
+  "title": [
+    [
+      0,
+      "IT TOOK"
+    ],
+    [
+      6,
+      "AND IT STILL"
+    ]
+  ],
+  "title_h": 0.105,
+  "watermark": "YOUR CHANNEL",
+  "grade": {
+    "contrast": 1.15,
+    "saturation": 1.25,
+    "brightness": 0.0
+  },
+  "shots": [
+    {
+      "clip": "Ytm8WiQLNZA_3:1",
+      "beats": 2,
+      "text": "5K+ PLAYERS",
+      "color": "cyan",
+      "tint": "purple",
+      "fx": "calm"
+    },
+    {
+      "clip": "f_aRA-KcTQs_2:6",
+      "beats": 2,
+      "text": "A WAR",
+      "color": "red",
+      "tint": "red"
+    },
+    {
+      "clip": "5hG_nAYEC2g_0:2",
+      "beats": 2,
+      "text": "A BETRAYAL",
+      "color": "orange",
+      "tint": "purple"
+    },
+    {
+      "clip": "Ytm8WiQLNZA_1:3",
+      "beats": 2,
+      "card": {
+        "text": "You become stronger every time you refuse to quit"
+      },
+      "tint": "purple",
+      "fx": "calm"
+    },
+    {
+      "clip": "f_aRA-KcTQs_3:3",
+      "beats": 2,
+      "text": "THE BIGGEST ARMY",
+      "color": "gold",
+      "tint": "purple"
+    },
+    {
+      "clip": "5hG_nAYEC2g_1:4",
+      "beats": 2,
+      "text": "TO MAKE ONE PLAYER",
+      "color": "white",
+      "tint": "purple"
+    },
+    {
+      "clip": "Ytm8WiQLNZA_2:8",
+      "beats": 1,
+      "text": "RETREAT",
+      "color": "red",
+      "tint": "red"
+    },
+    {
+      "clip": "f_aRA-KcTQs_1:4",
+      "beats": 1,
+      "text": "FAIL",
+      "color": "green",
+      "tint": "green"
+    },
+    {
+      "clip": "Ytm8WiQLNZA_0:3",
+      "beats": 2,
+      "text": "WEMMBU",
+      "color": "purple",
+      "tint": "purple",
+      "zoom": "out"
+    }
+  ]
+}

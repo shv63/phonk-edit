@@ -17,7 +17,7 @@ python .claude/skills/phonk-edit/scripts/setup_check.py
 
 One-liner for the Python side:
 ```
-python -m pip install numpy opencv-python librosa soundfile
+python -m pip install numpy opencv-python librosa soundfile pillow
 ```
 
 ## Optional

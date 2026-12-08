@@ -1,0 +1,97 @@
+{
+  "_comment": "Kinetic typography: solid black/white/colour cards, one word per beat, flash cuts.",
+  "song": "song.wav",
+  "beats_json": "work/beats.json",
+  "song_start_beat": 8,
+  "clips_dir": "work/clips",
+  "work_dir": "work/story-plan-typography",
+  "output": "output/story-plan-typography.mp4",
+  "fps": 30,
+  "size": [
+    1080,
+    1080
+  ],
+  "grade": {
+    "saturation": 1,
+    "contrast": 1,
+    "vignette": 0
+  },
+  "shots": [
+    {
+      "beats": 1,
+      "bg": "black",
+      "text": "THIS",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "black",
+      "text": "IS",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "black",
+      "text": "NOT",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "black",
+      "text": "A",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "white",
+      "text": "SHOW",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "white",
+      "text": "IT",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "white",
+      "text": "IS",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "white",
+      "text": "THE",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "#b3122e",
+      "text": "REAL",
+      "color": "white",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "#b3122e",
+      "text": "THING",
+      "color": "white",
+      "fx": "flash"
+    },
+    {
+      "beats": 1,
+      "bg": "#b3122e",
+      "text": "START",
+      "color": "white",
+      "fx": "flash"
+    },
+    {
+      "beats": 2,
+      "bg": "black",
+      "text": "RIGHT",
+      "color": "#ffd84a",
+      "fx": "flash"
+    }
+  ]
+}
